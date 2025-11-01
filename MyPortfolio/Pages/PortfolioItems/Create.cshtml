@@ -1,0 +1,49 @@
+@page
+@model MyPortfolio.Pages.PortfolioItems.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+
+<h1>Створення</h1>
+<h4>Портфоліо</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <!-- ВАЖЛИВО! Додаємо enctype, щоб форма могла надсилати файли -->
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="PortfolioItem.Title" class="control-label"></label>
+                <input asp-for="PortfolioItem.Title" class="form-control" />
+                <span asp-validation-for="PortfolioItem.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PortfolioItem.Description" class="control-label"></label>
+                <textarea asp-for="PortfolioItem.Description" class="form-control"></textarea>
+                <span asp-validation-for="PortfolioItem.Description" class="text-danger"></span>
+            </div>
+            <div class-="form-group">
+                <label asp-for="PortfolioItem.YearCreated" class="control-label"></label>
+                <input asp-for="PortfolioItem.YearCreated" class="form-control" type="number" />
+                <span asp-validation-for="PortfolioItem.YearCreated" class="text-danger"></span>
+            </div>
+
+            <!-- Ось поле для завантаження файлу -->
+            <div class="form-group">
+                <label asp-for="UploadedImage" class="control-label">Image</label>
+                <input asp-for="UploadedImage" type="file" class="form-control" />
+            </div>
+
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-page="Index">Повернутися</a>
+</div>
+

@@ -1,0 +1,57 @@
+@page
+@model MyPortfolio.Pages.PortfolioItems.IndexModel
+
+@{
+    ViewData["Title"] = "Портфоліо";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+...
+<table class="table">
+    <thead>
+        <tr>
+            <!-- Нова колонка для зображення -->
+            <th>Image</th>
+            <th>
+                @Html.DisplayNameFor(model => model.PortfolioItem[0].Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PortfolioItem[0].YearCreated)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PortfolioItem)
+        {
+            <tr>
+                <!-- Відображаємо зображення -->
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="@item.Title" style="width: 100px; height: auto; border-radius: 5px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Image</span>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.YearCreated)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

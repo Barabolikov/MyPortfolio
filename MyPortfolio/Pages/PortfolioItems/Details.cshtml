@@ -1,0 +1,43 @@
+@page
+@model MyPortfolio.Pages.PortfolioItems.DetailsModel
+
+@{
+    ViewData["Title"] = "Детально";
+}
+
+<h1>Детально</h1>
+
+<div>
+    <h4>Потфоліо</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PortfolioItem.Title)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PortfolioItem.Title)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PortfolioItem.Description)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PortfolioItem.Description)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PortfolioItem.YearCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PortfolioItem.YearCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PortfolioItem.ImagePath)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PortfolioItem.ImagePath)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.PortfolioItem.Id">Edit</a> |
+    <a asp-page="./Index">Повернутися до списку робіт</a>
+</div>
